@@ -18,7 +18,7 @@ import MyProfile from './pages/profile/MyProfile.jsx'
 import UserProfile from './pages/profile/UserProfile.jsx'
 import TradeDetail from './pages/trades/TradeDetail.jsx'
 import TradeList from './pages/trades/TradeList.jsx'
-
+import RequireAuth from './auth/RequireAuth.jsx'
 
 
 function App() {
@@ -26,6 +26,16 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+
+        <Route element={<RequireAuth />}>
+          <Route path="profile/me" element={<MyProfile />} />
+          <Route path="market/new" element={<NewListing />} />
+          <Route path="messages" element={<Inbox />} />
+          <Route path="messages/:id" element={<Conversation />} />
+          <Route path="trades" element={<TradeList />} />
+          <Route path="trades/:id" element={<TradeDetail />} />
+          <Route path="admin" element={<AdminHome />} />
+        </Route>
 
         <Route path="iems" element={<IemList />} />
         <Route path="iems/:id" element={<IemDetail />} />
@@ -35,22 +45,11 @@ function App() {
 
         <Route path='players' element={<PlayerList/>}/>  
         <Route path='players/:id' element={<PlayerDetail/>}/>
-        
 
-        <Route path='admin' element={<AdminHome/>}/>
-
-        <Route path='market/new' element={<NewListing/>}/>
         <Route path='market' element={<ListingList/>}/>
         <Route path='market/:id' element={<ListingDetail/>}/>
 
-        <Route path='messages/:id' element={<Conversation/>}/>
-        <Route path='messages' element={<Inbox/>}/>
-
-        <Route path='profile/me' element={<MyProfile/>}/>
         <Route path='users/:userId' element={<UserProfile/>}/>
-
-          <Route path='trades/:id' element={<TradeDetail/>}/>
-          <Route path='trades' element={<TradeList/>}/>
 
         <Route path="*" element={<NotFound />} />
       </Route>

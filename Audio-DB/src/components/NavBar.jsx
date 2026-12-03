@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { usePermissions } from "../auth/usePermissions"
 import { useAuth0 } from "@auth0/auth0-react";
 
 const links = [
@@ -13,11 +14,14 @@ const links = [
 ];
 
 export default function NavBar() {
-  const{isAuthenticated, isLoading, user, loginWithRedirect, logout}=useAuth0();
+  const{isAuthenticated, isLoading, user,error, loginWithRedirect, logout}=useAuth0();
+  const permissions= usePermissions();
+  const isAdmin= permissions.some(p=> p.startsWith('admin:'));
+  const visibleLinks= isAdmin?[...links,{to: '/admin', label:'Admin'}]:links;
   
   return (
     <nav className="flex gap-4 border-b p-4">
-      {links.map(link => (
+      {visibleLinks.map(link => (
         <NavLink
           key={link.to}
           to={link.to}
@@ -29,6 +33,7 @@ export default function NavBar() {
       ))}
 
       <div className="ml-auto">
+        {error && <span className="text-red-600 mr-3">{error.message}</span>}
         {isLoading ? null : isAuthenticated ? (
           <>
             <span className="mr-3">{user.name}</span>
